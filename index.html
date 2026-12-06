@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="موقع أستاذ يوسف محمد لتعليم اللغة العربية للصفوف من الثالث إلى السادس الابتدائي">
+<title>اتعلم عربي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap">
+<style>
+:root {
+  /* Layout: quiet editorial shell. Slim top bar, underline tabs, one hero panel, soft-tinted feature cards, hairline borders. */
+  --bg: #F2F5F8;
+  --surface: #FFFFFF;
+  --ink: #17232F;
+  --muted: #5B6B7A;
+  --line: #DDE4EB;
+  --brand: #1F5F7A;
+  --brand-ink: #FFFFFF;
+  --brand-soft: #E4EFF4;
+  --t1: #2F6E8F; --t1s: #E4EFF6;
+  --t2: #2E7D6F; --t2s: #E2F1EE;
+  --t3: #6B5B95; --t3s: #ECE9F5;
+  --t4: #A8721B; --t4s: #F6EDDC;
+  --good: #2A7A55; --good-bg: #E1F2E9;
+  --bad: #B0463A; --bad-bg: #F8E5E2;
+  --star: #D9A23A;
+  --shadow: 0 1px 2px rgba(23, 35, 47, .06), 0 10px 28px rgba(23, 35, 47, .06);
+  --m-body: #CFE3EC; --m-line: #1F5F7A; --m-accent: #C9873A;
+  --f-display: 'Readex Pro', 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+  --f-body: 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E161E; --surface: #16212C; --ink: #E6EDF3; --muted: #9BACBB; --line: #25333F;
+    --brand: #7DBAD6; --brand-ink: #0E161E; --brand-soft: #1A2F3C;
+    --t1: #7DB4D6; --t1s: #1A2E3C; --t2: #74C2B2; --t2s: #173029;
+    --t3: #B5A6E0; --t3s: #2A2640; --t4: #E0B466; --t4s: #34291A;
+    --good: #6FCB9C; --good-bg: #16332A; --bad: #EE8D80; --bad-bg: #3A1F1B; --star: #E3B04D;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .3);
+    --m-body: #2A4658; --m-line: #7DBAD6; --m-accent: #E0B466;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E161E; --surface: #16212C; --ink: #E6EDF3; --muted: #9BACBB; --line: #25333F;
+  --brand: #7DBAD6; --brand-ink: #0E161E; --brand-soft: #1A2F3C;
+  --t1: #7DB4D6; --t1s: #1A2E3C; --t2: #74C2B2; --t2s: #173029;
+  --t3: #B5A6E0; --t3s: #2A2640; --t4: #E0B466; --t4s: #34291A;
+  --good: #6FCB9C; --good-bg: #16332A; --bad: #EE8D80; --bad-bg: #3A1F1B; --star: #E3B04D;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .3);
+  --m-body: #2A4658; --m-line: #7DBAD6; --m-accent: #E0B466;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.75; direction: rtl;
+}
+.wrap {
+  max-width: 1000px; margin: 0 auto; padding-block: 22px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.4; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font-family: inherit; font-size: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; min-width: 0; }
+.brand svg { width: 46px; height: 46px; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.brand-name { font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; }
+.by { color: var(--muted); font-size: .9rem; }
+.grade { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.grade > span { color: var(--muted); font-size: .95rem; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 3px 16px; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+.nav { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.nav a {
+  flex: none; padding: 10px 16px; color: var(--muted); text-decoration: none; font-weight: 500;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+/* views */
+main { margin-top: 28px; }
+.view > h2 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); }
+.view > .lead { color: var(--muted); margin-top: 4px; max-width: 60ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 24px; }
+
+/* home */
+.hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; padding: 34px; }
+.eyebrow { color: var(--brand); font-weight: 600; font-size: .95rem; letter-spacing: .02em; }
+.hero h1 { font-size: clamp(1.9rem, 5.2vw, 2.9rem); margin-top: 6px; }
+.hero .lead { margin-top: 12px; color: var(--muted); max-width: 48ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-block; text-decoration: none; border-radius: 12px; padding: 9px 22px; font-weight: 600; border: 1px solid var(--brand); }
+.btn.primary { background: var(--brand); color: var(--brand-ink); }
+.btn.ghost { background: transparent; color: var(--brand); }
+.art { background: var(--brand-soft); border-radius: 16px; padding: 18px; display: grid; place-items: center; min-width: 0; }
+.art svg { width: 100%; max-width: 190px; height: auto; display: block; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+.cards a {
+  display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  transition: border-color .2s, transform .2s;
+}
+.cards a:hover { border-color: var(--brand); transform: translateY(-2px); }
+.cards .ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 600; font-size: 1.5rem; line-height: 1; margin-bottom: 6px; }
+.cards h3 { font-size: 1.15rem; }
+.cards p { color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.tone-1 { background: var(--t1s); color: var(--t1); }
+.tone-2 { background: var(--t2s); color: var(--t2); }
+.tone-3 { background: var(--t3s); color: var(--t3); }
+.tone-4 { background: var(--t4s); color: var(--t4); }
+
+/* videos */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; margin-top: 22px; }
+.vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.thumb { aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.play { width: 54px; height: 54px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; box-shadow: var(--shadow); }
+.play::before { content: ""; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--brand); margin-right: -3px; }
+.vbody { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.vbody h3 { font-size: 1.05rem; }
+.vbody p { color: var(--muted); font-size: .93rem; line-height: 1.6; flex: 1; }
+.vbtn, .soon { align-self: flex-start; border-radius: 999px; padding: 2px 16px; font-size: .92rem; font-weight: 500; text-decoration: none; }
+.vbtn { background: var(--brand); color: var(--brand-ink); }
+.soon { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+
+/* games & quiz engine */
+.seg.tabs { margin: 20px 0 16px; }
+.seg.tabs button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+.prog { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.bar { flex: 1; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width .3s; }
+.qtext { font-size: clamp(1.15rem, 3.6vw, 1.5rem); margin-top: 18px; }
+.bigword {
+  font-family: var(--f-display); font-weight: 600; font-size: clamp(2.4rem, 10vw, 4rem); text-align: center;
+  background: var(--brand-soft); border-radius: 14px; padding: 12px; margin-top: 14px;
+  display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--brand);
+}
+.blank { display: inline-grid; place-items: center; min-width: 1.1em; border-bottom: 4px dashed var(--t4); color: var(--t4); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+.opt {
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px;
+  padding: 10px 16px; font-weight: 500; font-size: 1.08rem; min-width: 0; overflow-wrap: anywhere; transition: border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-soft); }
+.opt:disabled { cursor: default; color: var(--ink); }
+.opt.right { background: var(--good-bg); border-color: var(--good); }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+.fb { margin-top: 14px; font-weight: 500; min-height: 1.75em; }
+.fb.good { color: var(--good); }
+.fb.bad { color: var(--bad); }
+.go { margin-top: 10px; border: 0; background: var(--brand); color: var(--brand-ink); border-radius: 12px; padding: 8px 24px; font-weight: 600; }
+.result { text-align: center; padding: 10px 0; }
+.result h3 { font-size: 1.7rem; margin-top: 8px; }
+.result p { color: var(--muted); }
+.stars { display: flex; justify-content: center; gap: 6px; }
+.stars svg { width: 48px; height: 48px; }
+.st { stroke-width: 1.4; stroke-linejoin: round; }
+.st.on { fill: var(--star); stroke: var(--star); }
+.st.off { fill: var(--line); stroke: var(--line); }
+
+/* stories */
+.stack { display: grid; gap: 22px; margin-top: 22px; }
+.story h3 { font-size: 1.5rem; }
+.story .text { margin-top: 12px; font-size: 1.15rem; line-height: 2.1; max-width: 62ch; }
+.story-q { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.story-q .head { font-family: var(--f-display); font-weight: 600; color: var(--brand); margin-bottom: 2px; }
+
+.foot {
+  margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; color: var(--muted); font-size: .93rem;
+}
+.foot strong { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; color: var(--ink); }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 24px; }
+  .art { order: -1; }
+  .art svg { max-width: 150px; }
+  .panel { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .opt.wrong { animation: none; }
+  .cards a, .cards a:hover { transition: none; transform: none; }
+  .bar i { transition: none; }
+}
+</style>
+
+<style>[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+<div class="wrap" lang="ar" dir="rtl">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mascot" viewBox="0 0 200 220">
+      <ellipse cx="100" cy="209" rx="50" ry="7" style="fill:var(--m-line);opacity:.15"/>
+      <path d="M90 52 C84 32 100 22 108 34 C116 22 132 32 120 52" style="fill:var(--m-accent);stroke:var(--m-line);stroke-width:4;stroke-linejoin:round"/>
+      <ellipse cx="34" cy="138" rx="14" ry="24" transform="rotate(20 34 138)" style="fill:var(--m-body);stroke:var(--m-line);stroke-width:4"/>
+      <ellipse cx="100" cy="128" rx="70" ry="78" style="fill:var(--m-body);stroke:var(--m-line);stroke-width:4"/>
+      <ellipse cx="166" cy="138" rx="14" ry="24" transform="rotate(-20 166 138)" style="fill:var(--m-body);stroke:var(--m-line);stroke-width:4"/>
+      <g transform="rotate(22 176 150)">
+        <rect x="170" y="100" width="13" height="62" rx="2" style="fill:var(--m-line);stroke:var(--m-line);stroke-width:3"/>
+        <polygon points="170,162 183,162 176.5,178" style="fill:var(--m-accent);stroke:var(--m-line);stroke-width:3;stroke-linejoin:round"/>
+      </g>
+      <circle cx="74" cy="98" r="16" style="fill:var(--surface);stroke:var(--m-line);stroke-width:4"/>
+      <circle cx="126" cy="98" r="16" style="fill:var(--surface);stroke:var(--m-line);stroke-width:4"/>
+      <circle cx="77" cy="100" r="7" style="fill:var(--m-line)"/>
+      <circle cx="123" cy="100" r="7" style="fill:var(--m-line)"/>
+      <circle cx="52" cy="126" r="9" style="fill:var(--m-accent);opacity:.4"/>
+      <circle cx="148" cy="126" r="9" style="fill:var(--m-accent);opacity:.4"/>
+      <path d="M82 126 Q100 146 118 126" style="fill:none;stroke:var(--m-line);stroke-width:5;stroke-linecap:round"/>
+      <text x="100" y="192" text-anchor="middle" font-size="50" font-weight="600" style="fill:var(--m-line);font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif">ع</text>
+    </symbol>
+  </svg>
+
+  <header class="top">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="13" style="fill:var(--brand)"/>
+        <text x="24" y="35" text-anchor="middle" font-size="30" font-weight="600" style="fill:var(--brand-ink);font-family:'Readex Pro','IBM Plex Sans Arabic',sans-serif">ع</text>
+      </svg>
+      <span class="brand-text"><span class="brand-name">اتعلم عربي</span><span class="by">مع أستاذ يوسف محمد</span></span>
+    </a>
+    <div class="grade">
+      <span>الصف الدراسي</span>
+      <div class="seg grade-seg" role="group" aria-label="اختر الصف الدراسي">
+        <button type="button" data-g="low" aria-pressed="true">الثالث والرابع</button>
+        <button type="button" data-g="high" aria-pressed="false">الخامس والسادس</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="أقسام الموقع">
+    <a href="#home" data-v="home">الرئيسية</a>
+    <a href="#videos" data-v="videos">فيديوهات الدروس</a>
+    <a href="#games" data-v="games">ألعاب</a>
+    <a href="#stories" data-v="stories">قصص وقراءة</a>
+    <a href="#quiz" data-v="quiz">اختبار سريع</a>
+  </nav>
+
+  <main>
+    <section class="view" id="v-home">
+      <div class="panel hero">
+        <div>
+          <div class="eyebrow">اللغة العربية · المرحلة الابتدائية</div>
+          <h1>نتعلم العربية خطوة بخطوة</h1>
+          <p class="lead">فيديوهات شرح، وألعاب على الحروف والكلمات، وقصص قصيرة، واختبارات تقيس مستواك. مع أستاذ يوسف محمد.</p>
+          <div class="cta">
+            <a class="btn primary" href="#videos">ابدأ بالفيديوهات</a>
+            <a class="btn ghost" href="#games">جرّب لعبة</a>
+          </div>
+        </div>
+        <div class="art">
+          <svg viewBox="0 0 200 220" role="img" aria-label="عيّوش، شخصية الموقع"><use href="#mascot"/></svg>
+        </div>
+      </div>
+      <div class="cards">
+        <a href="#videos"><span class="ic tone-1">ف</span><h3>فيديوهات الدروس</h3><p>شرح مبسّط لكل درس بالصوت والصورة.</p></a>
+        <a href="#games"><span class="ic tone-2">أ</span><h3>ألعاب</h3><p>العب مع الحروف الشمسية والقمرية والحرف الناقص.</p></a>
+        <a href="#stories"><span class="ic tone-3">ق</span><h3>قصص وقراءة</h3><p>اقرأ قصة قصيرة ثم أجب عن أسئلة الفهم.</p></a>
+        <a href="#quiz"><span class="ic tone-4">خ</span><h3>اختبار سريع</h3><p>خمسة أسئلة تعرف بها مستواك وتجمع النجوم.</p></a>
+      </div>
+    </section>
+
+    <section class="view" id="v-videos" hidden>
+      <h2>فيديوهات الدروس</h2>
+      <p class="lead" id="v-lead"></p>
+      <div class="vgrid" id="vgrid"></div>
+    </section>
+
+    <section class="view" id="v-games" hidden>
+      <h2>ألعاب</h2>
+      <p class="lead">اختر لعبة وابدأ. في نهاية كل لعبة تحصل على نجوم.</p>
+      <div class="seg tabs" role="group" aria-label="اختر اللعبة">
+        <button type="button" data-game="shamsi" aria-pressed="true">شمسي أم قمري؟</button>
+        <button type="button" data-game="miss" aria-pressed="false">الحرف الناقص</button>
+      </div>
+      <div class="panel" id="game-area"></div>
+    </section>
+
+    <section class="view" id="v-stories" hidden>
+      <h2>قصص وقراءة</h2>
+      <p class="lead" id="s-lead"></p>
+      <div class="stack" id="story-area"></div>
+    </section>
+
+    <section class="view" id="v-quiz" hidden>
+      <h2>اختبار سريع</h2>
+      <p class="lead" id="q-lead"></p>
+      <div class="panel" id="quiz-area" style="margin-top:22px"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <strong>اتعلم عربي</strong>
+    <span>أستاذ يوسف محمد، مدرس اللغة العربية للمرحلة الابتدائية</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var AR = function (n) { return n.toLocaleString('ar-EG'); };
+  var GRADE_NAME = { low: 'الصفين الثالث والرابع الابتدائي', high: 'الصفين الخامس والسادس الابتدائي' };
+  var grade = 'low';
+  try { var saved = localStorage.getItem('ata3allam-grade'); if (saved === 'low' || saved === 'high') grade = saved; } catch (e) {}
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  /* ---------- الفيديوهات: ضع رابط يوتيوب في u ليعمل الزر ---------- */
+  var VIDEOS = [
+    { g: 'low',  t: 'الحروف الشمسية والقمرية', d: 'متى تنطق اللام ومتى تختفي.', u: '', k: 1 },
+    { g: 'low',  t: 'التاء المربوطة والتاء المفتوحة', d: 'نفرق بينهما في آخر الكلمة.', u: '', k: 2 },
+    { g: 'low',  t: 'المفرد والمثنى والجمع', d: 'نكوّن المثنى والجمع من أي كلمة.', u: '', k: 3 },
+    { g: 'low',  t: 'الأضداد', d: 'كبير وصغير، طويل وقصير، وغيرها.', u: '', k: 4 },
+    { g: 'high', t: 'الفعل الماضي والمضارع والأمر', d: 'نتعرف على أنواع الفعل بالأمثلة.', u: '', k: 1 },
+    { g: 'high', t: 'الجملة الاسمية والجملة الفعلية', d: 'نحدد المبتدأ والخبر والفعل والفاعل.', u: '', k: 2 },
+    { g: 'high', t: 'الهمزة المتوسطة', d: 'قواعد كتابة الهمزة في وسط الكلمة.', u: '', k: 3 },
+    { g: 'high', t: 'المرادفات والمعاني', d: 'نختار الكلمة المناسبة للمعنى.', u: '', k: 4 }
+  ];
+
+  function renderVideos() {
+    $('#v-lead').textContent = 'دروس ' + GRADE_NAME[grade] + '. يفتح الفيديو على يوتيوب في صفحة جديدة.';
+    $('#vgrid').innerHTML = VIDEOS.filter(function (v) { return v.g === grade; }).map(function (v) {
+      var action = v.u
+        ? '<a class="vbtn" href="' + v.u + '" target="_blank" rel="noopener">شاهد على يوتيوب</a>'
+        : '<span class="soon">قريبًا</span>';
+      return '<article class="vcard"><div class="thumb tone-' + v.k + '"><span class="play"></span></div>' +
+        '<div class="vbody"><h3>' + v.t + '</h3><p>' + v.d + '</p>' + action + '</div></article>';
+    }).join('');
+  }
+
+  /* ---------- محرك الأسئلة (للألعاب والقصص والاختبار) ---------- */
+  var STAR = function (on) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon class="st ' + (on ? 'on' : 'off') + '" points="12,2 15,9 22,9.5 16.8,14 18.4,21 12,17.3 5.6,21 7.2,14 2,9.5 9,9"/></svg>';
+  };
+
+  function runQuiz(el, qs, o) {
+    o = o || {};
+    var i = 0, score = 0, total = qs.length;
+
+    function show() {
+      if (i >= total) { done(); return; }
+      var q = qs[i];
+      var order = shuffle(q.o.map(function (t, k) { return { t: t, ok: k === q.a }; }));
+      el.innerHTML =
+        '<div class="prog"><span>سؤال ' + AR(i + 1) + ' من ' + AR(total) + '</span><div class="bar"><i style="width:' + (i / total * 100) + '%"></i></div></div>' +
+        '<h3 class="qtext">' + q.q + '</h3>' + (q.h || '') +
+        '<div class="opts">' + order.map(function (x, k) { return '<button type="button" class="opt" data-k="' + k + '">' + x.t + '</button>'; }).join('') + '</div>' +
+        '<div class="fb" aria-live="polite"></div>';
+      var btns = el.querySelectorAll('.opt'), fb = el.querySelector('.fb');
+      btns.forEach(function (b, k) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (x, j) { x.disabled = true; if (order[j].ok) x.classList.add('right'); });
+          if (order[k].ok) { score++; fb.className = 'fb good'; fb.textContent = 'أحسنت! ' + (q.n || ''); }
+          else { b.classList.add('wrong'); fb.className = 'fb bad'; fb.textContent = 'الإجابة الصحيحة: ' + q.o[q.a] + '. ' + (q.n || ''); }
+          var nx = document.createElement('button');
+          nx.type = 'button'; nx.className = 'go';
+          nx.textContent = (i + 1 >= total) ? 'عرض النتيجة' : 'السؤال التالي';
+          nx.addEventListener('click', function () { i++; show(); });
+          fb.after(nx);
+          nx.focus();
+        });
+      });
+    }
+
+    function done() {
+      var pct = score / total, n = Math.round(pct * 3);
+      var msg = pct >= 0.8 ? 'ممتاز، أداء رائع!' : pct >= 0.5 ? 'جيد جدًا، حاول مرة أخرى لتتحسن' : 'لا بأس، جرّب مرة أخرى';
+      el.innerHTML = '<div class="result"><div class="stars" role="img" aria-label="' + AR(n) + ' من ٣ نجوم">' +
+        [0, 1, 2].map(function (k) { return STAR(k < n); }).join('') + '</div>' +
+        '<h3>' + msg + '</h3><p>أجبت إجابة صحيحة عن ' + AR(score) + ' من ' + AR(total) + '</p>' +
+        '<button type="button" class="go again">حاول مرة أخرى</button></div>';
+      el.querySelector('.again').addEventListener('click', function () { if (o.again) o.again(); });
+    }
+    show();
+  }
+
+  /* ---------- الألعاب ---------- */
+  var SHAMSI = 'تثدذرزسشصضطظلن';
+  var SWORDS = ['الشمس', 'القمر', 'الرجل', 'الكتاب', 'النهر', 'الباب', 'التفاح', 'الولد', 'الدرس', 'الجبل', 'السماء', 'الفيل', 'الزهرة', 'المدرسة', 'الطالب', 'العلم'];
+  var MISS = [
+    { w: 'مدرسة', i: 1, x: ['ر', 'ت'] }, { w: 'كتاب', i: 1, x: ['ث', 'ح'] },
+    { w: 'قلم', i: 1, x: ['ن', 'ب'] }, { w: 'شجرة', i: 1, x: ['ح', 'خ'] },
+    { w: 'حديقة', i: 2, x: ['ن', 'و'] }, { w: 'سمكة', i: 1, x: ['ن', 'ل'] },
+    { w: 'مفتاح', i: 1, x: ['ق', 'ك'] }, { w: 'نافذة', i: 2, x: ['ق', 'ب'] }
+  ];
+
+  function startShamsi() {
+    var qs = shuffle(SWORDS).slice(0, 8).map(function (w) {
+      var sh = SHAMSI.indexOf(w.charAt(2)) > -1;
+      return {
+        q: 'هل الكلمة شمسية أم قمرية؟',
+        h: '<div class="bigword">' + w + '</div>',
+        o: ['شمسية', 'قمرية'], a: sh ? 0 : 1,
+        n: 'الحرف بعد اللام هو ' + w.charAt(2) + '، وهو حرف ' + (sh ? 'شمسي' : 'قمري') + '.'
+      };
+    });
+    runQuiz($('#game-area'), qs, { again: startShamsi });
+  }
+  function startMiss() {
+    var qs = shuffle(MISS).map(function (m) {
+      var ans = m.w.charAt(m.i);
+      return {
+        q: 'اختر الحرف الناقص في الكلمة',
+        h: '<div class="bigword"><span>' + m.w.slice(0, m.i) + '</span><span class="blank">؟</span><span>' + m.w.slice(m.i + 1) + '</span></div>',
+        o: [ans].concat(m.x), a: 0, n: 'الكلمة هي: ' + m.w + '.'
+      };
+    });
+    runQuiz($('#game-area'), qs, { again: startMiss });
+  }
+  var currentGame = 'shamsi';
+  function startGame() { (currentGame === 'miss' ? startMiss : startShamsi)(); }
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      currentGame = b.getAttribute('data-game');
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      startGame();
+    });
+  });
+
+  /* ---------- القصص ---------- */
+  var STORIES = [
+    {
+      g: 'low', t: 'ليلى والزهرة',
+      tx: 'في صباح جميل، خرجت ليلى إلى الحديقة مع جدتها. رأت زهرة صغيرة ذابلة تحتاج إلى الماء. أحضرت ليلى كوبًا من الماء وسقت الزهرة بحنان. بعد أيام، تفتحت الزهرة وصارت حمراء جميلة. ابتسمت ليلى وقالت: الرفق بالنبات يجعل الحياة أجمل.',
+      qs: [
+        { q: 'ماذا احتاجت الزهرة الصغيرة؟', o: ['الماء', 'الطعام', 'الثلج'], a: 0, n: '' },
+        { q: 'مع من خرجت ليلى إلى الحديقة؟', o: ['مع جدتها', 'مع أمها', 'مع معلمتها'], a: 0, n: '' },
+        { q: 'ما لون الزهرة بعد أن تفتحت؟', o: ['حمراء', 'صفراء', 'بيضاء'], a: 0, n: '' }
+      ]
+    },
+    {
+      g: 'high', t: 'ساعة الجد',
+      tx: 'كانت لدى سليم ساعة قديمة ورثها عن جده، وكانت متوقفة منذ سنوات. قرر سليم أن يصلحها بنفسه، فذهب إلى صانع الساعات العم حسن. تعلم منه الصبر والدقة، وبعد أسبوع من المحاولة عادت الساعة تدق من جديد. أدرك سليم أن الإنسان إذا اجتهد وصبر استطاع أن يحيي ما ظنه الجميع قد انتهى.',
+      qs: [
+        { q: 'عمّن ورث سليم الساعة؟', o: ['جده', 'أبيه', 'العم حسن'], a: 0, n: '' },
+        { q: 'ماذا تعلم سليم من العم حسن؟', o: ['الصبر والدقة', 'السرعة والمرح', 'الكرم والشجاعة'], a: 0, n: '' },
+        { q: 'ما معنى كلمة (يحيي) في آخر القصة؟', o: ['يعيد إليه الحياة', 'يهدمه', 'ينساه'], a: 0, n: '' }
+      ]
+    }
+  ];
+
+  function renderStories() {
+    $('#s-lead').textContent = 'قصص ' + GRADE_NAME[grade] + '. اقرأ بتركيز ثم أجب عن الأسئلة.';
+    var list = STORIES.filter(function (s) { return s.g === grade; });
+    $('#story-area').innerHTML = list.map(function (s, k) {
+      return '<article class="panel story"><h3>' + s.t + '</h3><p class="text">' + s.tx + '</p>' +
+        '<div class="story-q"><div class="head">اختبر فهمك</div><div id="sq-' + k + '"></div></div></article>';
+    }).join('');
+    list.forEach(function (s, k) {
+      (function run() { runQuiz($('#sq-' + k), s.qs, { again: run }); })();
+    });
+  }
+
+  /* ---------- الاختبار السريع ---------- */
+  var QUIZ = {
+    low: [
+      { q: 'ما جمع كلمة (كتاب)؟', o: ['كتب', 'كتابات', 'كتبة'], a: 0, n: '' },
+      { q: 'ما ضد كلمة (كبير)؟', o: ['صغير', 'طويل', 'ثقيل'], a: 0, n: '' },
+      { q: 'أي كلمة تنتهي بتاء مربوطة؟', o: ['مدرسة', 'بيت', 'وقت'], a: 0, n: 'التاء المربوطة تنطق هاء عند الوقف.' },
+      { q: 'ما مثنى كلمة (ولد)؟', o: ['ولدان', 'أولاد', 'ولدون'], a: 0, n: '' },
+      { q: 'أي كلمة مختلفة عن الباقي؟', o: ['كرسي', 'تفاح', 'موز', 'برتقال'], a: 0, n: 'التفاح والموز والبرتقال فاكهة.' }
+    ],
+    high: [
+      { q: 'ما نوع الجملة: (يلعب الأطفال في الحديقة)؟', o: ['فعلية', 'اسمية'], a: 0, n: 'بدأت الجملة بفعل وهو (يلعب).' },
+      { q: 'أي كلمة فعل ماضٍ؟', o: ['ذهب', 'يذهب', 'اذهب'], a: 0, n: '' },
+      { q: 'ما جمع المذكر السالم لكلمة (مدرس)؟', o: ['مدرسون', 'مدارس', 'مدرسات'], a: 0, n: '' },
+      { q: 'ما المبتدأ في جملة: (الشمس مشرقة)؟', o: ['الشمس', 'مشرقة'], a: 0, n: 'الخبر هو (مشرقة).' },
+      { q: 'ما مرادف كلمة (سرور)؟', o: ['فرح', 'حزن', 'غضب'], a: 0, n: '' }
+    ]
+  };
+  function startQuiz() {
+    $('#q-lead').textContent = 'اختبار ' + GRADE_NAME[grade] + ' من خمسة أسئلة.';
+    runQuiz($('#quiz-area'), QUIZ[grade], { again: startQuiz });
+  }
+
+  /* ---------- الصف والتنقل ---------- */
+  function setGrade(g) {
+    grade = g;
+    try { localStorage.setItem('ata3allam-grade', g); } catch (e) {}
+    document.querySelectorAll('.grade-seg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-g') === g ? 'true' : 'false');
+    });
+    renderVideos(); renderStories(); startQuiz();
+  }
+  document.querySelectorAll('.grade-seg button').forEach(function (b) {
+    b.addEventListener('click', function () { setGrade(b.getAttribute('data-g')); });
+  });
+
+  var VIEWS = ['home', 'videos', 'games', 'stories', 'quiz'];
+  function route() {
+    var h = (location.hash || '#home').slice(1);
+    if (VIEWS.indexOf(h) < 0) h = 'home';
+    VIEWS.forEach(function (v) { $('#v-' + v).hidden = (v !== h); });
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      if (a.getAttribute('data-v') === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', route);
+
+  setGrade(grade);
+  startGame();
+  route();
+})();
+</script>
+
+</body>
+</html>
